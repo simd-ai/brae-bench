@@ -1,0 +1,8 @@
+{
+  "sample": "simplefoam/spalartallmaras-airfoil",
+  "kind": "capability",
+  "description": "saf_drift, RAS SpalartAllmaras, 200 iterations",
+  "cells": 10720,
+  "min_vram_mb": 1000,
+  "solver": "simpleFoam"
+}
