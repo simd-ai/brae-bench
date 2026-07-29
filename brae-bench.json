@@ -1,0 +1,8 @@
+{
+  "sample": "simplefoam/komegasstlm-flatPlate",
+  "kind": "capability",
+  "description": "lmFlatPlate, RAS kOmegaSSTLM, 200 iterations",
+  "cells": 17200,
+  "min_vram_mb": 1000,
+  "solver": "simpleFoam"
+}
