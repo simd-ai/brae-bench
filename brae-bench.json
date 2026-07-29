@@ -1,0 +1,8 @@
+{
+  "sample": "simplefoam/mrf-rotatingCylinders",
+  "kind": "capability",
+  "description": "rotatingCylinders, laminar, 200 iterations",
+  "cells": 6400,
+  "min_vram_mb": 1000,
+  "solver": "simpleFoam"
+}
