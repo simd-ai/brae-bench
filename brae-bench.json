@@ -1,0 +1,8 @@
+{
+  "sample": "simplefoam/forces-motorBike",
+  "kind": "capability",
+  "description": "motorBike, RAS kOmegaSST, 100 iterations",
+  "cells": 1280,
+  "min_vram_mb": 2000,
+  "solver": "simpleFoam"
+}
