@@ -1,0 +1,8 @@
+{
+  "sample": "simplefoam/komegasst-airfoil",
+  "kind": "capability",
+  "description": "airfoil4_run, RAS kOmegaSST, 200 iterations",
+  "cells": 10720,
+  "min_vram_mb": 1000,
+  "solver": "simpleFoam"
+}
