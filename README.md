@@ -1,34 +1,35 @@
 # brae-bench
 
-Samples for [brae](https://github.com/simd-ai/brae), one per branch — **timing** samples for comparing machines,
-**capability** samples covering one thing brae can do each. Run one with `brae benchmark <sample>`, or
-`brae benchmark` for the default; brae pulls the branch, caches it, and writes `brae-benchmark.json`.
+Samples for [brae](https://github.com/simd-ai/brae), one per branch, grouped by the solver that runs them —
+**timing** samples for comparing machines, **capability** samples covering one thing brae can do each. Run one
+with `brae benchmark <sample>`, or `brae benchmark` for the default; brae pulls the branch, caches it, and writes
+`brae-benchmark.json`.
 
-### Timing
+### `pimplefoam/` — transient
 
-| sample | cells | solver | `deltaT` | |
-|---|---|---|---|---|
-| [`pitzDaily-12k`](../../tree/pitzDaily-12k) | 12 225 | pimpleFoam | 1e-4 | smoke test |
-| [`pitzDaily-110k`](../../tree/pitzDaily-110k) | 110 025 | pimpleFoam | 5e-6 | small cards |
-| [`pitzDaily-1M`](../../tree/pitzDaily-1M) | 990 225 | pimpleFoam | 1.5e-6 | **default** |
-| [`pitzDaily-12k-backward`](../../tree/pitzDaily-12k-backward) | 12 225 | pimpleFoam | 1e-4 | 2nd-order ddt |
-
-### Capability
-
-| sample | cells | solver | covers |
+| sample | cells | `deltaT` | |
 |---|---|---|---|
-| [`kepsilon-pitzDaily`](../../tree/kepsilon-pitzDaily) | 12 225 | simpleFoam | k-epsilon |
-| [`komegasst-airfoil`](../../tree/komegasst-airfoil) | 10 720 | simpleFoam | k-omega SST |
-| [`realizableke-channel`](../../tree/realizableke-channel) | 10 000 | simpleFoam | realizable k-epsilon |
-| [`komegasstlm-flatPlate`](../../tree/komegasstlm-flatPlate) | 17 200 | simpleFoam | k-omega SST-LM transition |
-| [`spalartallmaras-airfoil`](../../tree/spalartallmaras-airfoil) | 10 720 | simpleFoam | Spalart-Allmaras |
-| [`laminar-mrf-rotCylinders`](../../tree/laminar-mrf-rotCylinders) | 6 400 | simpleFoam | MRF, laminar |
-| [`mrf-turbulent-rotCyl`](../../tree/mrf-turbulent-rotCyl) | 6 400 | simpleFoam | MRF, turbulent |
-| [`cyclic-taylorCouette`](../../tree/cyclic-taylorCouette) | 48 | simpleFoam | cyclic interfaces |
-| [`cyclicami-taylorCouette`](../../tree/cyclicami-taylorCouette) | 48 | simpleFoam | cyclic AMI |
-| [`fvoptions-rotorDisk`](../../tree/fvoptions-rotorDisk) | 3 168 | simpleFoam | fvOptions rotorDiskSource |
-| [`fvoptions-forces-car`](../../tree/fvoptions-forces-car) | 12 940 | simpleFoam | fvOptions + force coefficients |
-| [`forces-motorBike`](../../tree/forces-motorBike) | 1 280 | simpleFoam | external aero, forces |
+| [`pimplefoam/pitzDaily-12k`](../../tree/pimplefoam/pitzDaily-12k) | 12 225 | 1e-4 | smoke test |
+| [`pimplefoam/pitzDaily-110k`](../../tree/pimplefoam/pitzDaily-110k) | 110 025 | 5e-6 | small cards |
+| [`pimplefoam/pitzDaily-1M`](../../tree/pimplefoam/pitzDaily-1M) | 990 225 | 1.5e-6 | **default** |
+| [`pimplefoam/pitzDaily-12k-backward`](../../tree/pimplefoam/pitzDaily-12k-backward) | 12 225 | 1e-4 | 2nd-order ddt |
 
-Add one with `./add_sample.sh` — it builds the case, runs it, and refuses to publish anything that diverges,
-understates its memory, or carries coded boundary conditions.
+### `simplefoam/` — steady
+
+| sample | cells | covers |
+|---|---|---|
+| [`simplefoam/kepsilon-pitzDaily`](../../tree/simplefoam/kepsilon-pitzDaily) | 12 225 | k-epsilon |
+| [`simplefoam/komegasst-airfoil`](../../tree/simplefoam/komegasst-airfoil) | 10 720 | k-omega SST |
+| [`simplefoam/realizableke-channel`](../../tree/simplefoam/realizableke-channel) | 10 000 | realizable k-epsilon |
+| [`simplefoam/komegasstlm-flatPlate`](../../tree/simplefoam/komegasstlm-flatPlate) | 17 200 | k-omega SST-LM transition |
+| [`simplefoam/spalartallmaras-airfoil`](../../tree/simplefoam/spalartallmaras-airfoil) | 10 720 | Spalart-Allmaras |
+| [`simplefoam/mrf-rotatingCylinders`](../../tree/simplefoam/mrf-rotatingCylinders) | 6 400 | MRF, laminar |
+| [`simplefoam/mrf-turbulent-rotCyl`](../../tree/simplefoam/mrf-turbulent-rotCyl) | 6 400 | MRF, turbulent |
+| [`simplefoam/cyclic-taylorCouette`](../../tree/simplefoam/cyclic-taylorCouette) | 48 | cyclic interfaces |
+| [`simplefoam/cyclicami-taylorCouette`](../../tree/simplefoam/cyclicami-taylorCouette) | 48 | cyclic AMI |
+| [`simplefoam/fvoptions-rotorDisk`](../../tree/simplefoam/fvoptions-rotorDisk) | 3 168 | fvOptions rotorDiskSource |
+| [`simplefoam/fvoptions-forces-car`](../../tree/simplefoam/fvoptions-forces-car) | 12 940 | fvOptions + force coefficients |
+| [`simplefoam/forces-motorBike`](../../tree/simplefoam/forces-motorBike) | 1 280 | external aero, forces |
+
+`./publish_all.sh` is the definition of this set — it builds each sample, runs it, and refuses to publish
+anything that diverges, understates its memory, or carries coded boundary conditions.

@@ -14,27 +14,30 @@ HERE="$(cd "$(dirname "$0")" && pwd)"
 V="${BRAE_VALIDATION:-$HERE/../brae/validation}"
 
 # name                          mode  args...
+# Branches are grouped by the solver that runs them, so `git branch -r` and the GitHub branch list read as two
+# folders rather than one flat pile. brae accepts the slash in a sample name; it validates each path component
+# instead of banning the separator (benchmark.cuh).
 SAMPLES=(
-    # timing: one case at several sizes, fixed timestep, for comparing machines.
+    # pimplefoam: transient. One case at several sizes, fixed timestep, for comparing machines.
     # deltaT is per mesh and was found by running it -- see the header of add_sample.sh.
-    "pitzDaily-12k               new   1 1000 1e-4"
-    "pitzDaily-110k              new   3 1000 5e-6"
-    "pitzDaily-1M                new   9 2500 1.5e-6"
-    "pitzDaily-12k-backward      new   1 1000 1e-4 DDT=backward"
+    "pimplefoam/pitzDaily-12k            new   1 1000 1e-4"
+    "pimplefoam/pitzDaily-110k           new   3 1000 5e-6"
+    "pimplefoam/pitzDaily-1M             new   9 2500 1.5e-6"
+    "pimplefoam/pitzDaily-12k-backward   new   1 1000 1e-4 DDT=backward"
 
-    # capability: one per thing brae does, taken from the validation suite.
-    "kepsilon-pitzDaily          from  $V/pitzDaily          1000 200"
-    "komegasst-airfoil           from  $V/airfoil4_run       1000 200"
-    "realizableke-channel        from  $V/rkechan_cf         1000 200"
-    "komegasstlm-flatPlate       from  $V/lmFlatPlate        1000 200"
-    "spalartallmaras-airfoil     from  $V/saf_drift          1000 200"
-    "laminar-mrf-rotCylinders    from  $V/rotatingCylinders  1000 200"
-    "mrf-turbulent-rotCyl        from  $V/rotCylTurb         1000 200"
-    "cyclic-taylorCouette        from  $V/tc_wedge           1000 200"
-    "cyclicami-taylorCouette     from  $V/tc_wedge_ami       1000 200"
-    "fvoptions-rotorDisk         from  $V/rotorDisk          1000 200"
-    "fvoptions-forces-car        from  $V/simpleCar          1000 200"
-    "forces-motorBike            from  $V/motorBike          2000 100"
+    # simplefoam: steady. One per thing brae does, taken from the validation suite.
+    "simplefoam/kepsilon-pitzDaily       from  $V/pitzDaily          1000 200"
+    "simplefoam/komegasst-airfoil        from  $V/airfoil4_run       1000 200"
+    "simplefoam/realizableke-channel     from  $V/rkechan_cf         1000 200"
+    "simplefoam/komegasstlm-flatPlate    from  $V/lmFlatPlate        1000 200"
+    "simplefoam/spalartallmaras-airfoil  from  $V/saf_drift          1000 200"
+    "simplefoam/mrf-rotatingCylinders    from  $V/rotatingCylinders  1000 200"
+    "simplefoam/mrf-turbulent-rotCyl     from  $V/rotCylTurb         1000 200"
+    "simplefoam/cyclic-taylorCouette     from  $V/tc_wedge           1000 200"
+    "simplefoam/cyclicami-taylorCouette  from  $V/tc_wedge_ami       1000 200"
+    "simplefoam/fvoptions-rotorDisk      from  $V/rotorDisk          1000 200"
+    "simplefoam/fvoptions-forces-car     from  $V/simpleCar          1000 200"
+    "simplefoam/forces-motorBike         from  $V/motorBike          2000 100"
 )
 
 # Deliberately absent, so nobody re-adds them without reading why:
