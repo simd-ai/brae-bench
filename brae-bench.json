@@ -1,0 +1,8 @@
+{
+  "sample": "simplefoam/cyclic-taylorCouette",
+  "kind": "capability",
+  "description": "tc_wedge, laminar, 200 iterations",
+  "cells": 48,
+  "min_vram_mb": 1000,
+  "solver": "simpleFoam"
+}
