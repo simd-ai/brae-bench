@@ -1,0 +1,8 @@
+{
+  "sample": "simplefoam/realizableke-channel",
+  "kind": "capability",
+  "description": "rkechan_cf, RAS realizableKE, 200 iterations",
+  "cells": 10000,
+  "min_vram_mb": 1000,
+  "solver": "simpleFoam"
+}
