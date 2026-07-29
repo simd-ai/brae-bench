@@ -1,0 +1,7 @@
+{
+  "sample": "pitzDaily-12k",
+  "description": "pitzDaily backward-facing step, kEpsilon URANS, 100 fixed steps at dt=1e-4",
+  "cells": 12225,
+  "min_vram_mb": 1000,
+  "solver": "pimpleFoam"
+}
