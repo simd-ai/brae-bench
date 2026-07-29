@@ -1,0 +1,180 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2412                                  |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+FoamFile
+{
+    version         2;
+    format          ascii;
+    class           dictionary;
+    object          controlDict;
+}
+
+application     simpleFoam;
+
+startFrom       startTime;
+
+startTime       0;
+
+stopAt          endTime;
+
+endTime         200;
+
+deltaT          1;
+
+writeControl    timeStep;
+
+writeInterval   200;
+
+purgeWrite      0;
+
+writeFormat     ascii;
+
+writePrecision  16;
+
+writeCompression off;
+
+timeFormat      general;
+
+timePrecision   6;
+
+runTimeModifiable true;
+
+functions
+{
+    forceCoeffs1
+    {
+        type            forceCoeffs;
+        libs            ( forces );
+        writeControl    writeTime;
+        writeFields     true;
+        patches         ( body );
+        p               p;
+        U               U;
+        rho             rhoInf;
+        log             true;
+        rhoInf          1;
+        liftDir         ( 0 1 0 );
+        dragDir         ( 1 0 0 );
+        CofR            ( 3.5 0 0 );
+        pitchAxis       ( 0 0 1 );
+        magUInf         10;
+        lRef            4;
+        Aref            1;
+        porosity        on;
+    }
+    binField1
+    {
+        type            binField;
+        libs            ( fieldFunctionObjects );
+        binModel        singleDirectionUniformBin;
+        fields          ( forceCoeff );
+        patches         ( body );
+        decomposePatchValues yes;
+        CofR            ( 3.5 0 0 );
+        cellZones       ( porousZone );
+        binData
+        {
+            nBin            20;
+            direction       ( 1 0 0 );
+            cumulative      yes;
+        }
+        writeControl    writeTime;
+    }
+    fieldAverage1
+    {
+        type            fieldAverage;
+        libs            ( fieldFunctionObjects );
+        triggerStart    1;
+        timeStart       500;
+        controlMode     timeOrTrigger;
+        writeControl    writeTime;
+        fields          ( U { base iteration ; mean on ; prime2Mean off ; } );
+    }
+    sample1
+    {
+        type            sets;
+        libs            ( sampling );
+        interpolationScheme cellPointFace;
+        setFormat       raw;
+        fields          ( p );
+        sets
+        {
+            cloud
+            {
+                type            cloud;
+                axis            xyz;
+                points          ( ( 1 0.2 0.05 ) ( 1 0.4 0.05 ) ( 1 0.6 0.05 ) ( 1 0.8 0.05 ) ( 1 1 0.05 ) );
+            }
+        }
+    }
+    average1
+    {
+        type            valueAverage;
+        libs            ( fieldFunctionObjects );
+        writeControl    writeTime;
+        functionObject  sample1;
+        fields          ( average(p) );
+    }
+    reference1
+    {
+        type            reference;
+        libs            ( fieldFunctionObjects );
+        writeControl    writeTime;
+        field           p;
+        refValue        functionObjectValue;
+        functionObject  average1;
+        functionObjectResult average(p)Mean;
+    }
+    reference2
+    {
+        type            reference;
+        libs            ( fieldFunctionObjects );
+        writeControl    writeTime;
+        field           p;
+        refValue        sample;
+        position        ( 1 0.2 0.05 );
+    }
+    runTimeControl1
+    {
+        type            runTimeControl;
+        libs            ( utilityFunctionObjects );
+        conditions
+        {
+            condition1
+            {
+                type            average;
+                functionObject  forceCoeffs1;
+                fields          ( Cd );
+                tolerance       0.001;
+                window          20;
+                windowType      exact;
+            }
+        }
+        satisfiedAction setTrigger;
+        trigger         1;
+    }
+    runTimeControl2
+    {
+        type            runTimeControl;
+        libs            ( utilityFunctionObjects );
+        controlMode     trigger;
+        triggerStart    1;
+        conditions
+        {
+            condition1
+            {
+                type            maxDuration;
+                duration        100;
+            }
+        }
+        satisfiedAction end;
+    }
+}
+
+
+// ************************************************************************* //

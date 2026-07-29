@@ -1,0 +1,8 @@
+{
+  "sample": "simplefoam/fvoptions-forces-car",
+  "kind": "capability",
+  "description": "simpleCar, RAS kEpsilon, 200 iterations",
+  "cells": 12940,
+  "min_vram_mb": 1000,
+  "solver": "simpleFoam"
+}
