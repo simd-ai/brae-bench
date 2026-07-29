@@ -1,0 +1,8 @@
+{
+  "sample": "simplefoam/fvoptions-rotorDisk",
+  "kind": "capability",
+  "description": "rotorDisk, RAS kOmegaSST, 200 iterations",
+  "cells": 3168,
+  "min_vram_mb": 1000,
+  "solver": "simpleFoam"
+}
