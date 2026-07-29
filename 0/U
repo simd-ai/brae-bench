@@ -1,0 +1,17 @@
+FoamFile{ version 2.0; format ascii; class volVectorField; location "0"; object U; }
+dimensions [0 1 -1 0 0 0 0];
+internalField uniform (0 0 0);
+boundaryField{
+  inner{ type fixedValue; value nonuniform List<vector> 6 (
+    (-0.04357787137 0.998097349 0)
+    (-0.1304019602 0.9905012256 0)
+    (-0.2162336114 0.9753667897 0)
+    (-0.3004195942 0.9528092235 0)
+    (-0.3823192025 0.9230002039 0)
+    (-0.4613091309 0.8861665954 0)
+  ); }
+  outer{ type noSlip; }
+  side1{ type cyclic; }
+  side2{ type cyclic; }
+  frontAndBack{ type empty; }
+}
