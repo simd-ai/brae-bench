@@ -1,0 +1,8 @@
+{
+  "sample": "simplefoam/kepsilon-pitzDaily",
+  "kind": "capability",
+  "description": "pitzDaily, RAS kEpsilon, 200 iterations",
+  "cells": 12225,
+  "min_vram_mb": 1000,
+  "solver": "simpleFoam"
+}
